@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Documents</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="upload-container">
+
+  <h1>Upload Documents</h1>
+
+  <form class="upload-form" onsubmit="uploadDocument(event)">
+
+    <!-- SUBJECT -->
+    <input 
+      type="text"
+      id="subject"
+      placeholder="Enter Subject Name"
+      required
+    >
+
+    <!-- TEACHER -->
+    <input 
+      type="text"
+      id="teacher"
+      placeholder="Enter Teacher Name"
+      required
+    >
+
+    <!-- DEPARTMENT -->
+    <select id="department" required>
+
+      <option value="">Select Department</option>
+
+      <option value="cse">CSE</option>
+
+      <option value="ece">ECE</option>
+
+      <option value="mechanical">Mechanical</option>
+
+      <option value="civil">Civil</option>
+
+      <option value="mba">MBA</option>
+
+    </select>
+
+    <!-- DOCUMENT -->
+    <input 
+      type="file"
+      id="documentFile"
+      required
+    >
+
+    <button type="submit">
+      Upload Document
+    </button>
+
+  </form>
+
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

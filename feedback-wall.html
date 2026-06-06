@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback Wall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadFeedback()">
+
+<header>
+  <h1>Feedback Wall</h1>
+</header>
+
+<div id="feedbackWall" class="feedback-wall"></div>
+
+<script>
+function loadFeedback() {
+  const wall = document.getElementById("feedbackWall");
+
+  const feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+  wall.innerHTML = "";
+
+  feedbacks.forEach((f, index) => {
+    wall.innerHTML += `
+      <div class="feedback-card">
+        <p><strong>Email:</strong> ${f.email}</p>
+        <p><strong>Mobile:</strong> ${f.contact}</p>
+        <p>${f.message}</p>
+        <button onclick="deleteFeedback(${index})">Delete</button>
+      </div>
+    `;
+  });
+}
+
+function deleteFeedback(index) {
+  let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+  feedbacks.splice(index, 1);
+
+  localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+  loadFeedback();
+}
+</script>
+
+</body>
+</html>
